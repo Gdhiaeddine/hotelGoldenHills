@@ -1,25 +1,29 @@
-import { cormorant } from '@/app/font';
-import { ArrowDownLeft } from 'lucide-react';
+'use client'
+
+import { raleway } from '@/app/font'
+import { Phone } from 'lucide-react'
 
 const ContactBtn = () => {
+    const scrollToContact = () => {
+        const el = document.getElementById('contactInformation')
+        if (el) {
+            const y = el.getBoundingClientRect().top + window.scrollY
+            window.scrollTo({
+                top: y - 80,
+                behavior: 'smooth',
+            })
+        }
+    }
+
     return (
-        <div className='capitalize flex gap-2 items-center cursor-pointer text-gray-500 hover:text-gray-950'
-            onClick={() => {
-                const el = document.getElementById('contactInformation');
-                if (el) {
-                    const y = el.getBoundingClientRect().top + window.scrollY;
-                    window.scrollTo({
-                        top: y - 80, // adjust if you have fixed navbar
-                        behavior: 'smooth',
-                    });
-                }
-            }}
+        <button
+            type="button"
+            onClick={scrollToContact}
+            className={`${raleway.className} group inline-flex items-center gap-2.5 rounded-full border border-stone-300 px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-stone-700 hover:border-[#C9A96E] hover:text-[#a8823c] transition-colors cursor-pointer`}
         >
-            <ArrowDownLeft size={14} />
-            <h1 className={`${cormorant.className} text-lg font-bold `}>
-                Contact
-            </h1>
-        </div>
+            <Phone size={14} className="text-[#a8823c]" />
+            <span>Contact</span>
+        </button>
     )
 }
 

@@ -7,17 +7,27 @@ import FooterPages from '@/components/FooterPages'
 const page = () => {
 
 
-    const title = "Rooms"
+    const subTitle = "Golden Hills Collection"
+    const title = "Rooms & Suites"
     const description = "Comfortable accommodation directly in the hotel with extensive Wellness and exceptional gastronomy."
     const HeroSectionImage = "/assets/suites/SuiteSenior.jpg"
     const isButton = true
-    const buttonContent = 'Offer'
+    const buttonContent = 'Explore Offer'
     const buttonDestination = '#rooms'
 
 
     return (
         <div>
-            <HeroSection title={title} description={description} HeroSectionImage={HeroSectionImage} isButton={isButton} buttonContent={buttonContent} buttonDestination={buttonDestination}/>
+            <HeroSection
+                subTitle={subTitle}
+                title={title}
+                description={description}
+                type="home"
+                HeroSectionImage={HeroSectionImage}
+                isButton={isButton}
+                buttonContent={buttonContent}
+                buttonDestination={buttonDestination}
+            />
             <RoomType />
             <RoomTrigger />
             <FooterPages subtitle='Wellness & Spa' title='Extensive wellness. Thermal spring. Team of therapists.' imageSrc='/assets/spa/jacuzzi.JPG' ButtonDestination='/wellness-spa'/>

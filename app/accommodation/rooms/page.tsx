@@ -1,103 +1,124 @@
-import { ebGaramond, raleway } from '@/app/font'
+import { cormorant, raleway } from '@/app/font'
 import Gallery from '@/components/accommodation/Gallery'
+import FooterPages from '@/components/FooterPages'
 import HeaderContent from '@/components/HeaderContent'
 import HeroSection from '@/components/HeroSection'
 import PrimaryButton from '@/components/PrimaryButton'
 import { rooms } from '@/data/rooms'
-import { User } from 'lucide-react'
+import { Users } from 'lucide-react'
 import Image from 'next/image'
 
-const page = () => {
-    const title = '36 comfortable rooms'
-    const HeaderContentSubTitle = 'Choose'
-    const HeaderContentTitle = 'Comfortably furnished smaller accommodation.'
-    const SecondHeaderContentTitle = 'Gallery Rooms'
-    const HeroSectionImage = '/assets/rooms/DeluxeDoubleRoom1.JPG'
+const RoomsPage = () => {
     const GalleryImages = [
-        {
-            name: 'DeluxeDoubleRoom',
-            path: '/assets/rooms/DeluxeDoubleRoom1.JPG'
-        },
-        {
-            name: 'DeluxeDoubleRoom',
-            path: '/assets/rooms/DeluxeDoubleRoom2.JPG'
-        },
-        {
-            name: 'DeluxeDoubleRoom',
-            path: '/assets/rooms/DeluxeDoubleRoom3.JPG'
-        },
-        {
-            name: 'DoubleDeluxe',
-            path: '/assets/rooms/DoubleDeluxe.jpg'
-        },
-        {
-            name: 'DoubleSeparatedBed',
-            path: '/assets/rooms/DoubleSeparatedBed.JPG'
-        },
-        {
-            name: 'DoubleSeparatedBed',
-            path: '/assets/rooms/DoubleSeparatedBed1.JPG'
-        },
-        /*{
-            name: 'DoubleSeparatedBed',
-            path: '/assets/rooms/DoubleSeparatedBed2.JPG'
-        },*/
+        { name: 'Deluxe Double Room', path: '/assets/rooms/DeluxeDoubleRoom1.JPG' },
+        { name: 'Deluxe Double Room', path: '/assets/rooms/DeluxeDoubleRoom2.JPG' },
+        { name: 'Deluxe Double Room', path: '/assets/rooms/DeluxeDoubleRoom3.JPG' },
+        { name: 'Double Deluxe', path: '/assets/rooms/DoubleDeluxe.jpg' },
+        { name: 'Double Separated Bed', path: '/assets/rooms/DoubleSeparatedBed.JPG' },
+        { name: 'Double Separated Bed', path: '/assets/rooms/DoubleSeparatedBed1.JPG' },
     ]
-    
+
     return (
         <div>
-            <HeroSection title={title} HeroSectionImage={HeroSectionImage}/>
-            <div className='flex justify-center'>
-                <HeaderContent subtitle={HeaderContentSubTitle} title={HeaderContentTitle} />
-            </div>
-            <div>
+            <HeroSection
+                subTitle="Guest Rooms"
+                title="36 comfortable rooms"
+                description="Thoughtfully appointed rooms offering serene comfort and complimentary Wellness & Spa access."
+                type="home"
+                HeroSectionImage="/assets/rooms/DeluxeDoubleRoom1.JPG"
+                isButton={true}
+                buttonContent="Browse Rooms"
+                buttonDestination="#rooms-list"
+            />
+
+            <HeaderContent
+                subtitle="Choose"
+                title="Comfortably furnished guest accommodation."
+            />
+
+            <div id="rooms-list" className="flex flex-col gap-16 sm:gap-24 max-w-6xl mx-auto px-6 sm:px-10 py-8 sm:py-12 scroll-mt-24">
                 {rooms.map((room, index) => {
-                    const isEven = index % 2 === 0;
+                    const isEven = index % 2 === 0
 
                     const imageBlock = (
-                        <div className="flex-1 flex flex-col gap-4 xl:max-w-1/2">
-                            <div className="relative w-full" style={{ aspectRatio: '4/5' }}>
-                                <Image
-                                    src={room.images[0].path}
-                                    width={500}
-                                    height={700}
-                                    alt={room.images[0].alt}
-                                    className="w-full h-full object-cover"
-                                />
-                                <div className="absolute inset-0 bg-black/40" />
-                                <div className="absolute text-center bottom-1/2 left-1/2 -translate-x-1/2 translate-y-1/2 border px-4 py-2">
-                                    <span className={`${raleway.className} text-[#F5EDD6] font-medium tracking-widest text-md uppercase`}>Price</span>
-                                    <p className={`${ebGaramond.className} text-[#C9A96E] font-semibold text-xl tracking-wide`}>{room.price} DA</p>
-                                </div>
+                        <div className="w-full lg:flex-1 group relative aspect-4/5 overflow-hidden shadow-xl">
+                            <Image
+                                src={room.images[0].path}
+                                fill
+                                alt={room.images[0].alt}
+                                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                            <div className="absolute bottom-6 left-6 border border-[#C9A96E]/70 bg-black/45 backdrop-blur-sm px-5 py-2.5 text-left">
+                                <span
+                                    className={`${raleway.className} block text-[10px] font-semibold tracking-[0.22em] uppercase text-[#f5edd6]/80`}
+                                >
+                                    Starting from
+                                </span>
+                                <p className={`${cormorant.className} text-[#e6c77c] font-bold text-2xl tracking-wide`}>
+                                    {room.price.toLocaleString('fr-DZ')} DA
+                                </p>
                             </div>
                         </div>
-                    );
+                    )
 
                     const textBlock = (
-                        <div className="flex-1 flex flex-col gap-8 items-center text-center xl:w-1/2">
-                            <div className='flex justify-center'>
-                                <User />
-                            </div>
-                            <h2 className={`${ebGaramond.className} text-3xl font-normal text-stone-900 mb-2 tracking-wide`}>
+                        <div className="w-full lg:flex-1 flex flex-col gap-5 items-center lg:items-start text-center lg:text-left">
+                            <span
+                                className={`${raleway.className} inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#a8823c] bg-[#C9A96E]/12 px-4 py-1.5 rounded-full`}
+                            >
+                                <Users size={14} />
+                                {room.guests}
+                            </span>
+                            <h2 className={`${cormorant.className} text-4xl sm:text-5xl font-semibold text-stone-900 leading-tight`}>
                                 {room.name}
                             </h2>
-                            <PrimaryButton content='More' destination={`/accommodation/rooms/${room.slug}`} />
+                            <div className="w-14 h-px bg-[#C9A96E]" />
+                            <p className={`${raleway.className} text-base sm:text-lg text-stone-600 leading-relaxed max-w-md`}>
+                                {room.description}
+                            </p>
+                            <div className="pt-2">
+                                <PrimaryButton
+                                    content="View Room"
+                                    destination={`/accommodation/rooms/${room.slug}`}
+                                />
+                            </div>
                         </div>
-                    );
+                    )
 
                     return (
-                        <div key={index} className="w-full xl:max-w-3/5 flex flex-col xl:flex-row justify-between items-center gap-12 px-12 pt-16 pb-4 mx-auto">
-                            {isEven ? <>{imageBlock}{textBlock}</> : <>{textBlock}{imageBlock}</>}
+                        <div
+                            key={room.slug}
+                            className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16"
+                        >
+                            {isEven ? (
+                                <>
+                                    {imageBlock}
+                                    {textBlock}
+                                </>
+                            ) : (
+                                <>
+                                    <div className="w-full lg:flex-1 order-2 lg:order-1">{textBlock}</div>
+                                    <div className="w-full lg:flex-1 order-1 lg:order-2">{imageBlock}</div>
+                                </>
+                            )}
                         </div>
-                    );
+                    )
                 })}
             </div>
-            <div className='flex justify-center'>
-                <HeaderContent title={SecondHeaderContentTitle} />
-            </div>
-            <Gallery images={GalleryImages}/>
+
+            <HeaderContent subtitle="Showcase" title="Rooms Gallery" />
+            <Gallery images={GalleryImages} />
+
+            <FooterPages
+                subtitle="Signature Stays"
+                title="Explore our spacious suites"
+                buttonContent="View Suites"
+                ButtonDestination="/accommodation/suites"
+                imageSrc="/assets/suites/SuiteSenior3.jpg"
+            />
         </div>
     )
 }
 
-export default page
+export default RoomsPage
