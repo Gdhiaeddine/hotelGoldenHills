@@ -1,9 +1,11 @@
 'use client'
+
 import { cormorant, raleway } from '@/app/font'
 import { Suite } from '@/data/rooms'
+import { ArrowRight, ArrowUpRight, Star, Users } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import HotelBooking from '../Reservation'
 import { Step1Data } from '../HeroSection'
 
@@ -14,65 +16,108 @@ type SuiteCardProps = {
     data: Step1Data
 }
 
-
 const SuiteCard = ({ room, nights, rooms, data }: SuiteCardProps) => {
     const totalPrice = room.price * nights * rooms
     const avgPerNight = room.price * rooms
-    const [openForm, setOpenForm] = useState<boolean>(false)
-    const [step1Data, setStep1Data] = useState<Step1Data>({ ...data, roomType: room.name, totalPrice: totalPrice });
+    const [openForm, setOpenForm] = useState(false)
 
-    useEffect(() => {
-        setStep1Data({ ...data, roomType: room.name, totalPrice: totalPrice })
-    }, [data])
-
-    const handleCloseForm = () => {
-        setOpenForm(false)
+    const step1Data: Step1Data = {
+        ...data,
+        roomType: room.name,
+        totalPrice,
     }
+
     return (
-        <div className='bg-[#0c0a06] rounded-xl overflow-hidden w-3/5' style={{ border: '1px solid rgba(201,169,110,0.2)' }}>
-            <div className='flex flex-col xl:flex-row'>
-                <div className='relative h-75 w-full xl:w-100 shrink-0'>
+        <article className="group bg-[#0d0b08] border border-[#C9A96E]/40 hover:border-[#C9A96E] shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden text-white">
+            <div className="flex flex-col lg:flex-row">
+                {/* Image */}
+                <div className="relative h-64 sm:h-72 lg:h-auto w-full lg:w-[340px] shrink-0 overflow-hidden">
                     <Image
                         src={room.images[0].path}
                         alt={room.images[0].alt}
                         fill
-                        className='object-cover'
+                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
                 </div>
-                <div className='flex flex-col gap-4 p-8 w-full'>
-                    <div className='flex flex-col md:flex-row gap-4 md:items-center justify-between'>
-                        <h1 className={`${cormorant.className} text-2xl font-bold text-[#F5EDD6]`}>
+
+                {/* Details */}
+                <div className="flex-1 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                    <div className="flex flex-col gap-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span
+                                className={`${raleway.className} inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#e6c77c]`}
+                            >
+                                <Star size={12} fill="currentColor" />
+                                Signature Suite
+                            </span>
+                            <Link
+                                href={`/accommodation/suites/${room.slug}`}
+                                className={`${raleway.className} inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#e6c77c]/85 hover:text-[#f2d68a] transition-colors`}
+                            >
+                                <span>Suite Details</span>
+                                <ArrowUpRight size={14} />
+                            </Link>
+                        </div>
+
+                        <h3 className={`${cormorant.className} text-3xl sm:text-4xl font-semibold text-[#f5edd6] leading-tight`}>
                             {room.name}
-                        </h1>
-                        <Link href={`/accommodation/suites/${room.slug}`}>
-                            <p className={`${raleway.className} text-sm font-medium cursor-pointer underline text-[#C9A96E]`}>
-                                Détails de suite
-                            </p>
-                        </Link>
+                        </h3>
+
+                        <p className={`${raleway.className} text-sm sm:text-base text-stone-300 leading-relaxed line-clamp-2`}>
+                            {room.description}
+                        </p>
+
+                        <div className="flex flex-wrap items-center gap-3 pt-1">
+                            <span
+                                className={`${raleway.className} inline-flex items-center gap-1.5 text-xs font-medium text-stone-200 bg-white/10 px-3 py-1 rounded-full`}
+                            >
+                                <Users size={13} className="text-[#e6c77c]" />
+                                {room.guests}
+                            </span>
+                            <span
+                                className={`${raleway.className} text-xs font-medium text-[#e6c77c] bg-[#C9A96E]/15 border border-[#C9A96E]/30 px-3 py-1 rounded-full`}
+                            >
+                                Flexible Rate · Full Spa Access
+                            </span>
+                        </div>
                     </div>
-                    <div className='flex flex-col md:flex-row gap-2 justify-between'>
-                        <div>
-                            <h1 className={`${cormorant.className} text-xl font-semibold text-[#F5EDD6]/70`}>Tarif flexible</h1>
-                        </div>
-                        <div className='text-sm text-[#F5EDD6]/60'>
-                            <div className='flex items-center gap-2'>
-                                <h1 className='font-bold text-xl text-[#C9A96E]'>{avgPerNight.toLocaleString('fr-DZ')}</h1>
-                                <p>DZD Prix moyen</p>
+
+                    {/* Price & CTA */}
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-white/10 pt-5">
+                        <div className={raleway.className}>
+                            <div className="flex items-baseline gap-2">
+                                <span className={`${cormorant.className} text-3xl sm:text-4xl font-bold text-[#e6c77c]`}>
+                                    {avgPerNight.toLocaleString('fr-DZ')}
+                                </span>
+                                <span className="text-xs font-bold uppercase tracking-wider text-stone-400">
+                                    DZD / night
+                                </span>
                             </div>
-                            <p>par nuit</p>
-                            <p>{totalPrice.toLocaleString('fr-DZ')} Total par chambre</p>
+                            <p className="text-xs sm:text-sm text-stone-400 mt-0.5">
+                                {totalPrice.toLocaleString('fr-DZ')} DZD total for {nights}{' '}
+                                {nights === 1 ? 'night' : 'nights'} · {rooms}{' '}
+                                {rooms === 1 ? 'room' : 'rooms'}
+                            </p>
                         </div>
-                        <div className='w-max capitalize text-[#0c0a06] bg-[#C9A96E] rounded-full flex items-center px-8 py-2 max-h-max my-auto cursor-pointer'
-                            onClick={() => setOpenForm(true)}>
-                            <h1 className={`${raleway.className} text-sm font-semibold`}>
-                                Book
-                            </h1>
-                        </div>
+
+                        <button
+                            type="button"
+                            onClick={() => setOpenForm(true)}
+                            className={`${raleway.className} group/btn inline-flex items-center justify-center gap-2.5 rounded-full bg-[#C9A96E] hover:bg-[#b8924a] px-8 py-3 text-xs font-bold uppercase tracking-[0.22em] text-[#0d0b08] transition-all duration-300 cursor-pointer shrink-0 shadow-md`}
+                        >
+                            <span>Book Suite</span>
+                            <ArrowRight
+                                size={14}
+                                className="transition-transform duration-300 group-hover/btn:translate-x-1"
+                            />
+                        </button>
                     </div>
                 </div>
             </div>
+
             {openForm && <HotelBooking data={step1Data} onClose={() => setOpenForm(false)} />}
-        </div>
+        </article>
     )
 }
 
